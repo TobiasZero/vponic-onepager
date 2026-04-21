@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vponic - One-Pager - Problem - Loesung - Geschaeftsmodell</title>
+<style>
+  :root{
+    --concrete:#8a8a85;--concrete-dark:#4a4a48;--ink:#111111;--ink-soft:#444444;
+    --paper:#faf9f5;--paper-alt:#f2f0ea;--glass:#e8f4f8;
+    --accent:#d946ef;--accent-soft:#f0abfc;--warm:#f59e0b;--line:#dad7cf;
+    --green:#65a30d;--green-dark:#3f6212;--red:#dc2626;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .page{max-width:1100px;margin:0 auto;padding:40px 48px 60px}
+  h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-0.01em}
+  h1{font-size:58px;line-height:1;letter-spacing:0.35em;font-weight:300}
+  h2.chapter{font-size:42px;border-bottom:3px solid var(--ink);padding-bottom:10px;margin:56px 0 4px;font-weight:300;letter-spacing:-0.02em}
+  h2.chapter .num{color:var(--accent);font-size:64px;letter-spacing:0;margin-right:16px;vertical-align:-4px}
+  h2.chapter .sub{display:block;font-size:15px;color:var(--concrete);text-transform:uppercase;letter-spacing:0.2em;margin-top:6px;font-family:-apple-system,sans-serif}
+  h3{font-size:22px;margin:28px 0 10px;color:var(--ink)}
+  h4{font-size:16px;margin:18px 0 6px;color:var(--ink);font-family:-apple-system,sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--accent)}
+  p{margin:8px 0;color:var(--ink-soft);font-size:14.5px}
+  strong{color:var(--ink)}
+  em{color:var(--accent);font-style:normal}
+  .mono{font-family:"SF Mono",Menlo,Consolas,monospace}
+  .muted{color:var(--concrete)}
+  sup{color:var(--accent);font-weight:600;font-size:0.7em}
+
+  header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--ink);padding-bottom:24px;margin-bottom:32px}
+  header .brand h1{color:var(--ink)}
+  header .brand .tag{margin-top:8px;font-family:Georgia,serif;font-style:italic;font-size:15px;color:var(--ink-soft);max-width:520px}
+  header .meta{text-align:right;font-size:11px;color:var(--concrete);text-transform:uppercase;letter-spacing:0.15em;line-height:1.8}
+
+  .hero{display:grid;grid-template-columns:320px 1fr;gap:40px;align-items:center;margin-bottom:32px}
+  .hero .quote{font-family:Georgia,serif;font-size:30px;line-height:1.2;font-weight:300;color:var(--ink);margin-bottom:16px}
+  .hero .sub{font-size:14px;color:var(--ink-soft);max-width:520px}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+  .stat{border:1px solid var(--line);padding:12px;border-radius:4px;background:var(--paper-alt);text-align:center}
+  .stat .num{font-family:Georgia,serif;font-size:22px;color:var(--ink)}
+  .stat .lbl{font-size:10px;text-transform:uppercase;letter-spacing:0.12em;color:var(--concrete);margin-top:4px}
+
+  .tower-mockup svg{width:100%;max-width:320px;height:auto;filter:drop-shadow(0 20px 40px rgba(0,0,0,0.08))}
+
+  section.chapter-block{margin-bottom:40px}
+
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--paper-alt);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--concrete-dark)}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  tr.total td{border-top:2px solid var(--ink);font-weight:700;background:#fff9e6}
+  tr.highlight td{background:#fef3c7}
+  tr.accent td{background:#fdf4ff}
+
+  .problem-intro{background:linear-gradient(135deg,#fef2f2,#fef9c3);border-left:4px solid var(--red);padding:18px 22px;border-radius:4px;margin:16px 0}
+  .problem-intro .big-num{font-family:Georgia,serif;font-size:42px;color:var(--ink);line-height:1}
+
+  .comp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+  .comp{border:1px solid var(--line);padding:16px;border-radius:4px;background:white}
+  .comp .name{font-family:Georgia,serif;font-size:17px;color:var(--ink)}
+  .comp .price{font-size:11px;color:var(--concrete);text-transform:uppercase;letter-spacing:0.08em;margin:4px 0 8px;font-weight:600}
+  .comp .prob{font-size:13px;color:var(--ink-soft)}
+  .comp .flaw{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:12px;color:var(--red)}
+
+  .persona{display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:start;border:1px solid var(--line);padding:22px;border-radius:4px;background:white;margin-top:14px}
+  .persona .avatar{width:100%;aspect-ratio:1;border-radius:4px;background:linear-gradient(135deg,#e8f4f8,#d946ef22);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:72px;color:var(--accent)}
+  .persona .facts li{margin-left:18px;margin-bottom:4px;font-size:13px;color:var(--ink-soft)}
+  .pain-list{counter-reset:pain;margin-top:14px}
+  .pain-list .pain{counter-increment:pain;position:relative;padding:14px 14px 14px 52px;background:var(--paper-alt);border-radius:4px;margin-bottom:10px;font-size:13.5px}
+  .pain-list .pain::before{content:counter(pain);position:absolute;left:14px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--red);color:white;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:16px}
+
+  .tenX{margin-top:24px}
+  .tenX table{border:2px solid var(--ink)}
+  .tenX th{background:var(--ink);color:white;border-bottom:0}
+  .tenX td.factor{text-align:center;font-family:Georgia,serif;font-size:22px;color:var(--accent);font-weight:700}
+  .tenX td.col-old{color:var(--concrete-dark);font-size:13px}
+  .tenX td.col-new{color:var(--ink);font-weight:600;font-size:13.5px;background:#fdf4ff}
+
+  .usp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+  .usp{border-left:3px solid var(--accent);padding:14px 16px;background:var(--paper-alt)}
+  .usp .h{font-family:Georgia,serif;font-size:16px;color:var(--ink);margin-bottom:6px}
+  .usp .b{font-size:12.5px;color:var(--ink-soft)}
+
+  .spec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+  .spec-block{background:white;border:1px solid var(--line);border-radius:4px;padding:14px 16px}
+  .spec-block h4{margin:0 0 8px;font-size:12px;color:var(--accent)}
+  .spec-block table{margin:0;font-size:12px}
+  .spec-block td{padding:5px 3px;border-bottom:1px dashed var(--line);font-size:11.5px}
+  .spec-block td:first-child{color:var(--concrete)}
+
+  .biz-2col{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+
+  .tam-sam-som{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+  .tss{padding:18px;border:1px solid var(--line);border-radius:4px;background:white;text-align:center}
+  .tss.tam{border-top:3px solid #86198f}
+  .tss.sam{border-top:3px solid #d946ef}
+  .tss.som{border-top:3px solid var(--accent);background:#fdf4ff}
+  .tss .label{font-size:10px;text-transform:uppercase;letter-spacing:0.2em;color:var(--concrete);font-weight:700}
+  .tss .big{font-family:Georgia,serif;font-size:30px;color:var(--ink);margin:8px 0 4px}
+  .tss .desc{font-size:11px;color:var(--ink-soft);line-height:1.4}
+
+  .gtm{counter-reset:step;margin-top:14px}
+  .gtm .step{counter-increment:step;padding:18px 22px 18px 72px;border-radius:4px;border:1px solid var(--line);background:white;position:relative;margin-bottom:12px}
+  .gtm .step::before{content:"STEP " counter(step);position:absolute;left:20px;top:20px;font-size:10px;color:var(--accent);letter-spacing:0.15em;font-weight:700;font-family:"SF Mono",monospace}
+  .gtm .step h4{font-size:16px;margin:16px 0 8px;font-family:Georgia,serif;text-transform:none;letter-spacing:0;color:var(--ink)}
+  .gtm .step p{font-size:13px}
+  .gtm .step .kpi{margin-top:8px;font-size:12px;color:var(--green-dark);font-weight:600;border-top:1px dashed var(--line);padding-top:7px}
+
+  .roadmap{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
+  .quarter{background:white;border:1px solid var(--line);border-radius:4px;padding:12px 13px;border-top:3px solid var(--accent)}
+  .quarter.q1{border-top-color:#d946ef}
+  .quarter.q2{border-top-color:#c026d3}
+  .quarter.q3{border-top-color:#a21caf}
+  .quarter.q4{border-top-color:#86198f}
+  .quarter.q5{border-top-color:#701a75}
+  .quarter.q6{border-top-color:#4a044e}
+  .q-title{font-family:Georgia,serif;font-size:13px;color:var(--ink);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .quarter ul{list-style:none;padding:0}
+  .quarter ul li{font-size:11px;color:var(--ink-soft);padding:3px 0;padding-left:10px;position:relative}
+  .quarter ul li::before{content:"-";position:absolute;left:0;color:var(--accent)}
+
+  .legal-moat{background:#fef3c7;border-left:4px solid var(--warm);padding:16px 20px;border-radius:4px;margin-top:20px;font-size:13px;color:var(--ink-soft)}
+  .legal-moat strong{color:var(--ink)}
+
+  .pitch-line{font-family:Georgia,serif;font-style:italic;font-size:22px;color:var(--ink);text-align:center;padding:24px 0;margin:30px 0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);background:linear-gradient(90deg,transparent,#fdf4ff 20%,#fdf4ff 80%,transparent)}
+
+  .sources{margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
+  .sources h3{font-size:13px;text-transform:uppercase;letter-spacing:0.15em;color:var(--concrete);font-family:-apple-system,sans-serif;font-weight:700}
+  .sources ol{list-style:none;counter-reset:src;padding:0;margin-top:10px}
+  .sources ol li{counter-increment:src;padding:4px 0 4px 28px;position:relative;font-size:12px;color:var(--ink-soft);line-height:1.55}
+  .sources ol li::before{content:"[" counter(src) "]";position:absolute;left:0;top:4px;color:var(--accent);font-weight:700;font-family:-apple-system,sans-serif}
+  .sources ol li a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);word-break:break-word}
+  .sources ol li a:hover{text-decoration-color:var(--accent)}
+
+  footer{margin-top:40px;padding-top:20px;border-top:2px solid var(--ink);display:flex;justify-content:space-between;font-size:11px;color:var(--concrete);text-transform:uppercase;letter-spacing:0.12em}
+
+  @media print{
+    body{background:white}
+    .page{padding:20px 30px}
+    section.chapter-block{page-break-inside:avoid}
+    h1{font-size:42px}
+    h2.chapter{font-size:30px}
+    h2.chapter .num{font-size:48px}
+    .hero{grid-template-columns:260px 1fr;gap:28px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="brand">
+      <h1>VPONIC</h1>
+      <div class="tag">Die Tesla der Growboxen. Beton, Glas, AI - Cannabis als Skulptur im Wohnzimmer. <strong>KCanG-konform</strong> out-of-the-box.</div>
+    </div>
+    <div class="meta">
+      One-Pager - Q2 2026<br>
+      Premium Cannabis Home-Grower<br>
+      DACH - Post-Legalisierung
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="tower-mockup">
+      <svg viewBox="0 0 300 560" xmlns="http://www.w3.org/2000/svg" aria-label="Vponic Vertical Hydroponic Tower">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#d946ef" stop-opacity="0.35"/>
+            <stop offset="60%" stop-color="#d946ef" stop-opacity="0.08"/>
+            <stop offset="100%" stop-color="#d946ef" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="concrete" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#a0a098"/><stop offset="50%" stop-color="#858580"/><stop offset="100%" stop-color="#6b6b66"/>
+          </linearGradient>
+          <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#e8f4f8" stop-opacity="0.15"/><stop offset="50%" stop-color="#ffffff" stop-opacity="0.6"/><stop offset="100%" stop-color="#e8f4f8" stop-opacity="0.15"/>
+          </linearGradient>
+          <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3a3a3a"/><stop offset="100%" stop-color="#1a1a1a"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="150" cy="260" rx="180" ry="230" fill="url(#glow)"/>
+        <rect x="70" y="50" width="160" height="18" rx="2" fill="url(#steel)"/>
+        <rect x="78" y="68" width="144" height="340" fill="url(#glass)" stroke="#333" stroke-width="1.5"/>
+        <rect x="80" y="74" width="3" height="328" fill="#d946ef" opacity="0.7"/>
+        <rect x="217" y="74" width="3" height="328" fill="#d946ef" opacity="0.7"/>
+        <g transform="translate(150 250)" opacity="0.85">
+          <line x1="0" y1="120" x2="0" y2="-80" stroke="#3f6212" stroke-width="2.5"/>
+          <g transform="translate(0 60) rotate(45)"><path d="M0 0 L-3 -30 L-10 -42 M0 0 L0 -38 L-2 -55 M0 0 L5 -35 L12 -48 M0 0 L-8 -28 L-18 -38 M0 0 L9 -28 L20 -38" stroke="#65a30d" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+          <g transform="translate(0 55) rotate(-55)"><path d="M0 0 L-3 -30 L-10 -42 M0 0 L0 -38 L-2 -55 M0 0 L5 -35 L12 -48 M0 0 L-8 -28 L-18 -38 M0 0 L9 -28 L20 -38" stroke="#65a30d" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+          <g transform="translate(0 10) rotate(-95)"><path d="M0 0 L-3 -35 L-10 -50 M0 0 L0 -45 L-2 -65 M0 0 L5 -40 L12 -55 M0 0 L-8 -32 L-18 -45 M0 0 L9 -32 L20 -45" stroke="#65a30d" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+          <g transform="translate(0 5) rotate(85)"><path d="M0 0 L-3 -35 L-10 -50 M0 0 L0 -45 L-2 -65 M0 0 L5 -40 L12 -55 M0 0 L-8 -32 L-18 -45 M0 0 L9 -32 L20 -45" stroke="#65a30d" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+          <ellipse cx="0" cy="-70" rx="12" ry="22" fill="#84cc16" opacity="0.9"/>
+          <ellipse cx="0" cy="-80" rx="8" ry="14" fill="#a3e635" opacity="0.8"/>
+        </g>
+        <rect x="50" y="408" width="200" height="110" fill="url(#concrete)" stroke="#4a4a48"/>
+        <text x="150" y="475" text-anchor="middle" fill="#3a3a35" font-family="Georgia,serif" font-size="18" letter-spacing="8" opacity="0.75">VPONIC</text>
+        <ellipse cx="150" cy="530" rx="110" ry="8" fill="#000" opacity="0.15"/>
+      </svg>
+    </div>
+
+    <div>
+      <div class="quote">Das Wohnzimmer als <em>Grow-Room</em>.<br>Die Pflanze als Skulptur.</div>
+      <div class="sub">Premium-Hydroponik-Tower aus UHPC-Beton, Borosilikat-Glas und anthrazitfarbenem Stahl. Integrierter Aktivkohle-Filter, Gemini-AI-Diagnose per Smartphone, Duolingo-artige Grow-Journey mit "Luis &amp; Ana" als Coaches. Fuer die <strong>~120.000 Premium-Home-Grower in DACH</strong> nach KCanG-Legalisierung (04/2024).</div>
+
+      <div class="hero-stats">
+        <div class="stat"><div class="num">&euro; 2.499</div><div class="lbl">HW-Preis</div></div>
+        <div class="stat"><div class="num">60,8 %</div><div class="lbl">Brutto-Marge</div></div>
+        <div class="stat"><div class="num">14 Mo</div><div class="lbl">Kunden-ROI</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter-block">
+    <h2 class="chapter"><span class="num">01</span>Problem<span class="sub">Ein kaputter Markt trifft auf 120.000 enttaeuschte Kunden</span></h2>
+
+    <div class="problem-intro">
+      <div class="big-num">~ 4 Mio.</div>
+      <p>regelmaessige Cannabis-Konsumenten in DACH.<sup>[4]</sup> Seit <strong>01.04.2024</strong> duerfen DE-Erwachsene bis zu <strong>3 Pflanzen zuhause anbauen</strong>, 50 g Besitzlimit<sup>[3]</sup>. Q1 2026: bereits <strong>337 registrierte CSCs mit ~92.000 Mitgliedern</strong> in DE<sup>[9]</sup> - der Markt ist real, aktiv, beschleunigt. Aber er hat fuer den <em>Premium-Home-Grower</em> keine Loesung. Die aktuellen Optionen sind entweder technisch gescheitert oder aesthetisch unbrauchbar.</p>
+    </div>
+
+    <h3>Der Wettbewerber-Landschaft - zwei Schichten: Live + Friedhof</h3>
+
+    <h4 style="color:var(--red);margin-top:18px">Schicht A - Live-Wettbewerber (aktuell am Markt, direkt pricing-relevant)</h4>
+    <div class="comp-grid">
+      <div class="comp">
+        <div class="name">The Armoire (US)</div>
+        <div class="price">$ 1.895 - Holz-Schrank - Cherry / Black / Barn Board<sup>[12]</sup></div>
+        <div class="prob">Discrete autoflower-only Cabinet. <strong>Optional childproof magnetic lock</strong>, 12-spectrum LED, Carbon-Filter, optional WiFi-Cam. 3-5 oz (85-140 g) pro Zyklus. Positioniert als "klassisches Moebel".</div>
+        <div class="flaw">Bedrohung: Furniture-Aesthetik + Kindersicherung vorhanden. Aber: Pflanze ist <strong>versteckt</strong> (Schrank), nicht gezeigt. Holz-Design klassisch-konservativ.</div>
+      </div>
+      <div class="comp">
+        <div class="name">Sunday Grow Box (DE-ship)</div>
+        <div class="price">$ 1.800 retail - $ 999 Kickstarter<sup>[13]</sup></div>
+        <div class="prob">60x60x110 cm, "state-of-the-art wooden furniture". 100W LED, Dual Cameras, pH/EC, <strong>App-controlled Child Safety Lock</strong>. <strong>Versendet explizit nach Deutschland</strong>, Waitlist fuer naechste Batches.</div>
+        <div class="flaw">Bedrohung: Direkter EU-Konkurrent. Wood-Modern-Design, Cannabis-First, Kindersicherung. Preislich 28 % unter Vponic. <strong>Der gefaehrlichste Gegner.</strong></div>
+      </div>
+      <div class="comp">
+        <div class="name">SuperCloset (US)</div>
+        <div class="price">$ 2.199 - $ 4.504 - seit 2002<sup>[14]</sup></div>
+        <div class="prob">Holz-Schrank-Bauweise. "SuperPonics" Hydroponik-System, 16-Plant-Variante, Samsung-LEDs, App-Control. 20+ Jahre am Markt, selbsterklaerter "#1 Selling Grow System Manufacturer".</div>
+        <div class="flaw">Bedrohung: Preispunkt direkt neben Vponic. Aber: ausschliesslich US-Markt, keine Cultivar-Library, kein AI-Learning, Schrank-versteckt nicht Schrank-gezeigt.</div>
+      </div>
+      <div class="comp">
+        <div class="name">HeyAbby (global)</div>
+        <div class="price">$ 499 / $ 649 / $ 1.099 - 3 Editions<sup>[5]</sup></div>
+        <div class="prob">Stoff + Plastik-Frame in schwarz, Closed-Box, Child-Lock, Carbon-Filter. App ist Sensor-Dashboard. Einstiegs- bis Mittel-Segment, global via Amazon.</div>
+        <div class="flaw">Kein Premium-Player. Einstiegs-Alternative fuer Kunden die &euro; 2.499 nicht ausgeben wollen.</div>
+      </div>
+      <div class="comp">
+        <div class="name">VIVOSUN VGrow (US)</div>
+        <div class="price">$ 599 - Samsung LM301H EVO LEDs<sup>[15]</sup></div>
+        <div class="prob">All-in-One Smart Grow Box. Magnetic Observation Window, Professional-Irrigation. Samsung EVO LED + AVC (Advanced Ventilation Control). Home Depot, Amazon, Walmart.</div>
+        <div class="flaw">Kein Premium-Player. Zeigt aber: Samsung-EVO-LED-Tech ist commodified geworden. Preis-Druck auf Mid-Segment.</div>
+      </div>
+      <div class="comp">
+        <div class="name">Growtent DIY</div>
+        <div class="price">&euro; 200-600 - Mars Hydro, Secret Jardin</div>
+        <div class="prob">Stoff-Zelt + DIY-Stack. Licht, Luefter, Filter, Timer, pH/EC separat. Keine App, keine Kindersicherung, keine Integration.</div>
+        <div class="flaw">Kein Produkt-Konkurrent. Baseline fuer den selbstbauenden DIY-Enthusiasten.</div>
+      </div>
+    </div>
+
+    <h4 style="color:var(--concrete);margin-top:18px">Schicht B - Premium-Friedhof (gescheiterte Tech-Player, als Market-Lessons)</h4>
+    <div class="comp-grid">
+      <div class="comp" style="opacity:0.8">
+        <div class="name">Seedo (IL)</div>
+        <div class="price">Vormals $ 2.400 - off-market seit 2020</div>
+        <div class="prob">Israelischer First-Mover, vollautomatisch + AI-Klima. Weisser Plastik-Kasten im Consumer-Electronics-Look.</div>
+        <div class="flaw"><strong>2020 Debt-Settlement (NIS 71,5 Mio)<sup>[7]</sup></strong>. Lesson: Tech ohne Design-Story scheitert.</div>
+      </div>
+      <div class="comp" style="opacity:0.8">
+        <div class="name">Grobo (CA)</div>
+        <div class="price">Grobo Solid $ 1.799 / Premium $ 1.999<sup>[10]</sup></div>
+        <div class="prob">Kanadischer Pionier. Premium-Hydroponik mit eigenem Naehrstoff-System. Direkter HeyAbby/Vponic-Preispunkt.</div>
+        <div class="flaw"><strong>2022 Insolvenz</strong>. Lesson: zweiter Premium-Player ohne Design-Alleinstellung gescheitert.</div>
+      </div>
+      <div class="comp" style="opacity:0.8">
+        <div class="name">Mary AG (CA - MRRYF)</div>
+        <div class="price">Model Z 135x45x33 cm - <strong>dormant</strong><sup>[6]</sup></div>
+        <div class="prob">OTC-Aktie noch gelistet, Website ohne Shop, Apps aus App-Stores entfernt, Social dormant seit 2020.</div>
+        <div class="flaw"><strong>Operativ kein aktives Consumer-Geschaeft.</strong> Lesson: Labor-Alu ist nicht Wohnzimmer-kompatibel.</div>
+      </div>
+      <div class="comp" style="opacity:0.8">
+        <div class="name">Agrilution - Plantcube</div>
+        <div class="price">&euro; 2.979 - Miele-Tochter 2019 - kein Cannabis</div>
+        <div class="prob">Premium-Hydroponik fuer Kraeuter &amp; Blattgemuese. Design-Benchmark (Miele-Konzern-Support fuer Marketing).</div>
+        <div class="flaw"><strong>30.06.2023 eingestellt</strong><sup>[11]</sup>. Lesson: selbst mit Miele-Konzern-Muskel scheitert Premium-Hydroponik ohne passende Use-Case-Narrative.</div>
+      </div>
+    </div>
+
+    <div style="background:#fef3c7;border-left:3px solid var(--warm);padding:12px 18px;border-radius:4px;margin-top:14px;font-size:13.5px;color:var(--ink-soft)">
+      <strong>Pattern-Erkenntnis - zwei Generationen, ein offener Platz:</strong> Die <em>erste Generation</em> (Seedo, Grobo, Mary AG, Agrilution) ist am Markt-Missmatch zwischen Tech und Lifestyle-Design gescheitert - alle 4 operativ tot oder dormant. Die <em>zweite Generation</em> (Sunday, The Armoire, SuperCloset) nutzt Holz-Schrank-Aesthetik und hat Kindersicherung - loest aber das zentrale Problem des <strong>Premium-Home-Growers nicht:</strong> Die Pflanze bleibt weiterhin <em>versteckt</em>, das Geraet ein klassisches "Moebelstueck mit Inhalt". Vponic ist <strong>der erste und einzige Architectural-Showcase</strong>: Beton statt Holz, Glas-Vitrine statt Schranktuer, Pflanze als Skulptur statt als Geheimnis. Plus: Gemini-AI-Vision-Diagnose und Duolingo-Learning-Journey bietet niemand am Markt.
+    </div>
+
+    <h3>Der Premium-Home-Grower: "Jonas"</h3>
+    <div class="persona">
+      <div class="avatar">J</div>
+      <div>
+        <h3 style="margin:0 0 8px;font-size:18px">Jonas, 34 - Berlin / Zuerich / Wien</h3>
+        <ul class="facts">
+          <li>Senior UX-Designer oder selbststaendiger Developer</li>
+          <li>Haushaltseinkommen <strong>&euro; 85k+</strong> - 90 qm Altbau mit Parkett</li>
+          <li>Besitzt Sonos Era 300, Dyson V15, Lelit-Kaffeesetup</li>
+          <li>Cannabis-Konsument seit Uni - legal seit 01.04.2024 (KCanG)</li>
+          <li>Wunsch: <strong>eigener Premium-Bud</strong> - clean, chemikalienfrei, ohne Dealer-Theater</li>
+        </ul>
+        <div class="pain-list">
+          <div class="pain"><strong>Aesthetik-Konflikt.</strong> 5 Jahre kuratiertes Interior vs. schwarzes Growtent - totaler Bruch. Weicht in den Keller aus - verliert die taegliche Interaktion - Pflanzen leiden.</div>
+          <div class="pain"><strong>Komplexitaets-Angst.</strong> pH, EC, VPD, DLI, Feminisiert vs. Autoflower. Keine Zeit fuer 40h YouTube-Studium. Fehler = &euro; 200 toter Grow.</div>
+          <div class="pain"><strong>Geruch + gesetzliche Kindersicherung.</strong> Bluetephase stinkt; Standard-Carbon-Rohre sind keine Wohnzimmer-Loesung. Parallel: <strong>&sect; 10 KCanG fordert Sicherung gegen Zugriff Dritter</strong><sup>[3]</sup> - kein aktueller Anbieter liefert das out-of-the-box.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter-block">
+    <h2 class="chapter"><span class="num">02</span>Loesung<span class="sub">Vponic ist in 5 Dimensionen 10x besser als alles am Markt</span></h2>
+
+    <p>Vponic kombiniert <strong>Premium-Hardware (UHPC-Beton, Borosilikat-Glas, anthrazit-gebuersteter Stahl)</strong>, ein <strong>Duolingo-artiges Learning-System</strong>, eine <strong>Gemini-AI-Vision-Diagnose</strong> und einen <strong>KCanG-konformen Kindersicherungs-Mechanismus</strong> in einem einzigen Produkt. Keiner der aktuellen Anbieter deckt auch nur zwei dieser Dimensionen gleichzeitig ab.</p>
+
+    <p style="font-size:13px;margin-bottom:8px">Referenz-Gegner ist die <strong>zweite Generation</strong> (Sunday, The Armoire, SuperCloset) - die aktuellen Premium-Live-Player, nicht der Friedhof und nicht Einstiegs-Boxen:</p>
+    <div class="tenX">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%">Dimension</th>
+            <th style="width:36%">Zweite Generation (Sunday / Armoire / SuperCloset)</th>
+            <th style="width:38%">Vponic</th>
+            <th style="width:8%;text-align:center">Delta</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Material-Signatur</strong></td>
+            <td class="col-old">Holz-Schrank (Barn Board, Cherry, "state-of-the-art wooden furniture"). Klassisches Moebel-Vokabular.</td>
+            <td class="col-new"><strong>UHPC-Beton + Borosilikat-Glas + anthrazit Edelstahl</strong>. Architectural-Minimalism-Vokabular - Tadao Ando, nicht Great-Grandma's Armoire.</td>
+            <td class="factor">10x</td>
+          </tr>
+          <tr>
+            <td><strong>Pflanzen-Visibility</strong></td>
+            <td class="col-old"><strong>Pflanze versteckt</strong>: geschlossener Schrank. Kunde sieht nur die Tuer.</td>
+            <td class="col-new"><strong>Pflanze als Skulptur</strong>: 360&deg; Glas-Zylinder macht jede Bluete zum Display. Integrierte LED-Akzent-Beleuchtung im "Showcase-Mode".</td>
+            <td class="factor">&infin;</td>
+          </tr>
+          <tr>
+            <td><strong>Lernkurve</strong></td>
+            <td class="col-old">Alle drei liefern Sensor-Apps mit Benachrichtigungen. Keine strukturierte Learning-Experience.</td>
+            <td class="col-new"><strong>Duolingo-Journey</strong>: Streaks, Daily 30-Sek-Quests, Achievements. "Luis &amp; Ana" als Flat-Vector-Coaches in Cannabis-spezifischen Stages.</td>
+            <td class="factor">10x</td>
+          </tr>
+          <tr>
+            <td><strong>AI-Diagnose</strong></td>
+            <td class="col-old">Sunday hat Dual-Cams ohne Diagnose-AI. Armoire: optional WiFi-Cam. SuperCloset: keine AI.</td>
+            <td class="col-new"><strong>Gemini 2.5 Vision-AI</strong><sup>[8]</sup>: Blatt-Foto -> Mg/Ca/N-Defizit, Mehltau, Thrips live. 40+ Cannabis-Cultivar-Profile.</td>
+            <td class="factor">10x</td>
+          </tr>
+          <tr>
+            <td><strong>Geruchskontrolle</strong></td>
+            <td class="col-old">Carbon-Filter eingebaut. Lueftungsgitter sichtbar an Schrank-Oberseite/Rueckseite.</td>
+            <td class="col-new">Aktivkohle-Cartridge <strong>im Beton-Sockel versteckt</strong>. Luft unten rein, oben raus. &le; 22 dB.</td>
+            <td class="factor">2x</td>
+          </tr>
+          <tr>
+            <td><strong>&sect; 10 KCanG Kindersicherung</strong></td>
+            <td class="col-old">Armoire: optional magnetic lock. Sunday: app-controlled Child Safety Lock. SuperCloset: Schloss. - <strong>alle mit Feature</strong>.</td>
+            <td class="col-new">28 kg UHPC-Gewicht + Magnet-Lock Glas-Tuer. <strong>Paritaet mit Live-Gegnern</strong>, kein Alleinstellung mehr.</td>
+            <td class="factor">=</td>
+          </tr>
+          <tr>
+            <td><strong>Preis</strong></td>
+            <td class="col-old">$ 1.800 (Sunday) / $ 1.895 (Armoire) / $ 2.199+ (SuperCloset)</td>
+            <td class="col-new">&euro; 2.499 (~$ 2.720) - 25-30 % Premium-Aufschlag ueber Sunday/Armoire, paritaetisch mit SuperCloset.</td>
+            <td class="factor">+25 %</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="background:#fdf4ff;border-left:3px solid var(--accent);padding:12px 18px;border-radius:4px;margin-top:14px;font-size:13.5px;color:var(--ink-soft)">
+      <strong>Ehrliches Fazit:</strong> Kindersicherung ist keine Alleinstellung mehr - Sunday und The Armoire haben das auch. Vponic's Moat ist stattdessen die <strong>Kombination aus drei Elementen, die kein anderer Live-Wettbewerber bietet:</strong> (1) Beton-Glas-Architectural-Design vs. Holz-Schrank, (2) Pflanze als 360&deg;-Skulptur vs. verstecktes Geheimnis, (3) Gemini-Vision-AI + Duolingo-Learning vs. Sensor-Dashboards. Der Preis-Aufschlag von 25-30 % ist ueber Premium-Material + AI-Integration + Cultivar-Library gerechtfertigt - analog zu Apple's Aufschlag ueber Samsung trotz vergleichbarer Hardware-Specs.
+    </div>
+
+    <h3>Die sechs Kern-USPs (post-Wettbewerber-Audit)</h3>
+    <div class="usp-grid">
+      <div class="usp"><div class="h">Architectural Showcase (unique)</div><div class="b">UHPC-Beton + Borosilikat-Glas-Zylinder + Anthrazit-Stahl. <strong>Pflanze 360&deg; sichtbar als Skulptur.</strong> Alle Live-Wettbewerber (Sunday, Armoire, SuperCloset) = Holz-Schrank, Pflanze versteckt.</div></div>
+      <div class="usp"><div class="h">Duolingo Grow-Journey (unique)</div><div class="b">Streaks + Quests + Achievements + Luis &amp; Ana Vector-Coaches. <strong>Kein Live-Wettbewerber bietet strukturierte Learning-Experience</strong> - nur Sensor-Dashboards.</div></div>
+      <div class="usp"><div class="h">Gemini-Vision-AI (unique)</div><div class="b">Blatt-Foto via Smartphone -> Mg/Ca/N-Defizit, Mehltau, Thrips live. 48 h vor Auge erkennbar. Sunday hat Dual-Cams ohne Diagnose-AI, Armoire/SuperCloset keine AI.</div></div>
+      <div class="usp"><div class="h">Premium-Material-Signatur</div><div class="b">UHPC-Beton-Sockel 28 kg + Borosilikat-Glas. Lange Lebensdauer, anti-tip, grav. Wordmark. Alle Wettbewerber: MDF/Massivholz (verformt nach 3-5 J.).</div></div>
+      <div class="usp"><div class="h">&sect; 10 KCanG Kindersicherung (Paritaet)</div><div class="b">28 kg Gewicht + Magnet-Lock. <strong>Paritaet mit Armoire + Sunday</strong> - kein Unterscheidungsmerkmal mehr, aber Compliance-Must-Have fuer DACH-Markt.</div></div>
+      <div class="usp"><div class="h">Cultivar-Library 40+ Strains</div><div class="b">Vorkonfigurierte Grow-Profile Haze, Kush, Auto, OG, Northern Lights. Seedbank-Partnership Royal Queen + Dutch Passion ab Q4 2026. Sunday hat "custom grow protocols", aber keine explizite Strain-Library.</div></div>
+    </div>
+
+    <h3>Technische Spezifikation</h3>
+    <div class="spec-grid">
+      <div class="spec-block">
+        <h4>Hardware - Gehaeuse</h4>
+        <table>
+          <tbody>
+            <tr><td>Masse Sockel</td><td>40 x 40 x 45 cm</td></tr>
+            <tr><td>Gewicht</td><td>28 kg UHPC</td></tr>
+            <tr><td>Glas-Zylinder</td><td>&Oslash; 28 cm - H 90 cm</td></tr>
+            <tr><td>Rahmen</td><td>Anthrazit Edelstahl</td></tr>
+            <tr><td>Gesamthoehe</td><td>145 cm</td></tr>
+            <tr><td>Verriegelung</td><td>Magnet-Lock (KCanG)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="spec-block">
+        <h4>Grow-Technik</h4>
+        <table>
+          <tbody>
+            <tr><td>LED</td><td>2x 40 W Full-Spec + WW</td></tr>
+            <tr><td>Farbtemp.</td><td>2.700-6.500 K</td></tr>
+            <tr><td>Pumpe</td><td>6 W - 400 l/h - &le; 22 dB</td></tr>
+            <tr><td>Reservoir</td><td>18 l</td></tr>
+            <tr><td>Filter</td><td>1,2 kg Aktivkohle Cartr.</td></tr>
+            <tr><td>Sensoren</td><td>pH - EC - T - RLF - CO2 - DLI</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="spec-block">
+        <h4>Software - Konnektivitaet</h4>
+        <table>
+          <tbody>
+            <tr><td>MCU</td><td>ESP32-S3 Dual-Core</td></tr>
+            <tr><td>Konnekt.</td><td>Wi-Fi - BLE 5.2 - Thread</td></tr>
+            <tr><td>App</td><td>iOS 15+ / Android 10+</td></tr>
+            <tr><td>AI</td><td>Google Gemini 2.5 Vision</td></tr>
+            <tr><td>Design</td><td>Dark-Mode Glassmorphism</td></tr>
+            <tr><td>Zerts.</td><td>CE - RoHS - WEEE - DSGVO</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="pitch-line">"Dein Vponic bezahlt sich im ersten Jahr selbst - und sieht dabei besser aus als dein Sofa."</div>
+  </section>
+
+  <section class="chapter-block">
+    <h2 class="chapter"><span class="num">03</span>Geschaeftsmodell<span class="sub">Premium-HW + Recurring SaaS &amp; Supplies + rechtlicher Moat</span></h2>
+
+    <h3>Markt-Sizing: TAM - SAM - SOM (DACH)</h3>
+    <div class="tam-sam-som">
+      <div class="tss tam">
+        <div class="label">TAM</div>
+        <div class="big">4,0 Mio</div>
+        <div class="desc"><strong>Total Addressable Market.</strong> Geschaetzte Cannabis-Konsumenten in DACH (DE+AT+CH ~93 Mio Einwohner x ~4-5 % regelmaessige Konsumenten).<sup>[4]</sup></div>
+      </div>
+      <div class="tss sam">
+        <div class="label">SAM</div>
+        <div class="big">800 k</div>
+        <div class="desc"><strong>Serviceable Available Market.</strong> Anteil mit Home-Grow-Interesse (~20 %) nach Legalisierung. Umfragen zeigen signifikanten Eigenanbau-Wunsch nach KCanG.</div>
+      </div>
+      <div class="tss som">
+        <div class="label">SOM</div>
+        <div class="big">120 k</div>
+        <div class="desc"><strong>Serviceable Obtainable Market.</strong> Premium-Segment (~15 % von SAM) mit HH-Einkommen &gt; &euro; 60k, Zahlungsbereitschaft &gt; &euro; 2.000 fuer Lifestyle-HW. <strong>Unser Ziel-Segment.</strong></div>
+      </div>
+    </div>
+
+    <h3>Unit Economics (pro Einheit)</h3>
+    <div class="biz-2col">
+      <table>
+        <thead><tr><th>Position</th><th class="num">Wert</th></tr></thead>
+        <tbody>
+          <tr><td>Manufacturing (BOM + Assembly)</td><td class="num">&euro; 900</td></tr>
+          <tr><td>Logistik + Retourenreserve (5 %)</td><td class="num">&euro; 80</td></tr>
+          <tr class="total"><td>Total COGS</td><td class="num">&euro; 980</td></tr>
+          <tr><td>Verkaufspreis B2C</td><td class="num">&euro; 2.499</td></tr>
+          <tr class="highlight"><td><strong>Brutto-Marge HW</strong></td><td class="num"><strong>&euro; 1.519 (60,8 %)</strong></td></tr>
+        </tbody>
+      </table>
+      <table>
+        <thead><tr><th>Recurring (24-Monats-LTV)</th><th class="num">LTV</th></tr></thead>
+        <tbody>
+          <tr><td>Naehrstoff-Cartridges (&euro; 39/Mo, 55 % Marge)</td><td class="num">&euro; 515</td></tr>
+          <tr><td>Carbon-Filter quartalsweise (&euro; 29 x/Mo, 50 %)</td><td class="num">&euro; 174</td></tr>
+          <tr><td>"Vponic Pro" AI-App (40 % Conv., 90 %)</td><td class="num">&euro; 86</td></tr>
+          <tr class="total"><td>Gesamt Supplies + SaaS LTV</td><td class="num">&euro; 775</td></tr>
+          <tr class="accent"><td><strong>Gesamt-Deckungsbeitrag / Kunde</strong></td><td class="num"><strong>&euro; 2.294</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Kunden-ROI (der Pitch-Moment) - Dual-Szenario</h3>
+    <p style="font-size:13px;margin-bottom:8px">Der Cannabis-Referenzpreis in DE ist 2025/2026 stark im Wandel: Medical Apotheke faellt (&Oslash; &euro; 4,52/g Maerz 2026, down von &euro; 5,23/g Dez 2025<sup>[2]</sup>), CSC-Abgabe bei &euro; 5-10/g<sup>[3]</sup>, Schwarzmarkt historisch ~&euro; 10/g<sup>[1]</sup>. Wir rechnen konservativ <strong>UND</strong> optimistisch:</p>
+    <table>
+      <thead><tr><th>Kennzahl</th><th class="num">Konservativ</th><th class="num">Premium-Szenario</th></tr></thead>
+      <tbody>
+        <tr><td>Referenzpreis pro Gramm</td><td class="num">&euro; 7 / g</td><td class="num">&euro; 10 / g</td></tr>
+        <tr><td class="muted" style="font-size:11px;color:var(--concrete)">-&gt; Begruendung</td><td class="num" style="font-size:11px;color:var(--concrete)">Apotheken-Survey-Median &euro; 7,49<sup>[2]</sup></td><td class="num" style="font-size:11px;color:var(--concrete)">Schwarzmarkt-Aequiv. / CSC-Premium<sup>[1]</sup></td></tr>
+        <tr><td>Yield pro Zyklus (70 g x 4 Zyklen/Jahr)</td><td class="num">280 g</td><td class="num">280 g</td></tr>
+        <tr><td>Jahres-Aequivalenzwert</td><td class="num">&euro; 1.960</td><td class="num">&euro; 2.800</td></tr>
+        <tr><td>Running Costs (Strom + Naehrstoff-Sub + Filter)</td><td class="num">- &euro; 650</td><td class="num">- &euro; 650</td></tr>
+        <tr class="highlight"><td><strong>Netto-Ersparnis Jahr 1</strong></td><td class="num"><strong>&euro; 1.310</strong></td><td class="num"><strong>&euro; 2.150</strong></td></tr>
+        <tr class="total"><td>Break-Even auf HW (&euro; 2.499)</td><td class="num">~ 22 Monate</td><td class="num">~ 14 Monate</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:8px;font-size:12px;color:var(--concrete)"><strong>KCanG-Rahmen:</strong> Max. 3 Pflanzen/Person, 50 g Besitzlimit zuhause.<sup>[3]</sup> Rechnerische 3 x 4 x 70 g = 840 g/Jahr werden im Verbrauchs-/Lager-Zyklus aufgeloest ("persoenlicher Verbrauch im Zeitverlauf"). <strong>Auch im konservativen Szenario &lt; 24 Monate Break-Even</strong> - Sub-Scription-Revenue verdient die Nacht durch zusaetzliche Subsidy-Angebote (z.B. "1. Jahr Naehrstoffe gratis" fuer Conversion-Push).</p>
+
+    <h3>3-Jahres-Umsatz-Forecast</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Jahr</th>
+          <th class="num">Units</th>
+          <th class="num">HW-Umsatz</th>
+          <th class="num">Aktive Abos</th>
+          <th class="num">Recurring</th>
+          <th class="num">Total</th>
+          <th class="num">Brutto-Marge</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>2026</strong> (Launch)</td><td class="num">180</td><td class="num">&euro; 450 k</td><td class="num">120</td><td class="num">&euro; 55 k</td><td class="num">&euro; 505 k</td><td class="num">&euro; 300 k</td></tr>
+        <tr><td><strong>2027</strong> (Skalierung)</td><td class="num">1.450</td><td class="num">&euro; 3,62 M</td><td class="num">1.350</td><td class="num">&euro; 610 k</td><td class="num">&euro; 4,23 M</td><td class="num">&euro; 2,55 M</td></tr>
+        <tr class="highlight"><td><strong>2028</strong> (EU-Expansion)</td><td class="num">5.000</td><td class="num">&euro; 12,5 M</td><td class="num">5.200</td><td class="num">&euro; 2,35 M</td><td class="num">&euro; 14,85 M</td><td class="num">&euro; 9,10 M</td></tr>
+        <tr class="total"><td>Sum Kumuliert 3 J.</td><td class="num">6.630</td><td class="num">&euro; 16,57 M</td><td class="num">-</td><td class="num">&euro; 3,02 M</td><td class="num">&euro; 19,59 M</td><td class="num">&euro; 11,95 M</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:6px;font-size:12px;color:var(--concrete)">Marktdurchdringung SOM: 0,15 % (J1) -&gt; 1,2 % (J2) -&gt; 4,2 % (J3). Annahmen: Preis stabil, Abo-Retention 60 % nach 12M, CAC &euro; 140 -&gt; &euro; 95 durch WOM + organische Presse.</p>
+
+    <h3>Go-to-Market - erste 10-50 Kunden (DACH)</h3>
+    <div class="gtm">
+      <div class="step">
+        <h4>Cannabis Social Clubs als Co-Creation-Hub</h4>
+        <p>Seit 01.07.2024 legal. Anbauvereinigungen max. 500 Mitglieder, max. 25 g/Tag &amp; 50 g/Monat Abgabe/Person.<sup>[3]</sup> Ziel: 3-5 Premium-CSCs in Berlin-Mitte, Muenchen-Schwabing, Hamburg-Sternschanze erhalten Vponic 6 Monate kostenlos als "Mitglieder-Education-Tower". Jedes Geraet = ~50 warme Leads.</p>
+        <div class="kpi">KPI: 5 Demo-Platzierungen -&gt; 15-25 verkaufte Einheiten / 90 Tage</div>
+      </div>
+      <div class="step">
+        <h4>Interior-Influencer-Seeding - NICHT Cannabis-Szene</h4>
+        <p>Cannabis-Content auf Instagram shadow-gebannt - komplett umgehen. 15 Interior / Plant / Luxury-Lifestyle-Influencer (50k-150k Follower DACH) bekommen Vponic gratis <strong>mit Tomate, Basilikum oder Chili</strong> als Demo-Pflanze. Framing: "Indoor-Botanic-Art". Wer Cannabis erkennt, erkennt es.</p>
+        <div class="kpi">Kosten: 15 x &euro; 980 = &euro; 14.700 fuer ~100 Leads -&gt; CAC ~&euro; 150</div>
+      </div>
+      <div class="step">
+        <h4>Waiting-List-Launch mit Deposit + Exklusiv-Event</h4>
+        <p>Landingpage ohne explizites Cannabis (nur "high-value plants"). 60-Sek-Video Keimling -&gt; Bluete, Morricone-Score, keine Worte. <strong>&euro; 300 refundable Deposit</strong> fuer die ersten 50 Einheiten. Launch-Event Berlin (Soho House / Kater Blau), 80 VIP-Gaeste: CSC-Operators + Influencer + Tech-Investoren.</p>
+        <div class="kpi">KPI: 50 Deposits x &euro; 300 = &euro; 15.000 Pre-Orders in 30 Tagen</div>
+      </div>
+    </div>
+
+    <h3>Roadmap &amp; Milestones</h3>
+    <div class="roadmap">
+      <div class="quarter q1"><div class="q-title">Q1 2026</div><ul><li>MVP Serie 0 (50)</li><li>CE + RoHS</li><li>Pre-Order Landing</li><li>3 CSC-Partner</li></ul></div>
+      <div class="quarter q2"><div class="q-title">Q2 2026</div><ul><li>Launch-Event BE</li><li>180 Units raus</li><li>App v1.0 + AI</li><li>15 Influencer-Seeds</li></ul></div>
+      <div class="quarter q3"><div class="q-title">Q3 2026</div><ul><li>100/Mo Fertigung</li><li>Naehrstoff-Sub live</li><li>iOS-App</li><li>Seed &euro; 1,5 M</li></ul></div>
+      <div class="quarter q4"><div class="q-title">Q4 2026</div><ul><li>AT + CH Launch</li><li>40+ Cultivars</li><li>Seedbank-Deal</li><li>200 aktive Units</li></ul></div>
+      <div class="quarter q5"><div class="q-title">2027</div><ul><li>EU NL / CZ / MT</li><li>Series A &euro; 5-8 M</li><li>B2B: Co-Work, Hotels</li><li>1.450 Units</li></ul></div>
+      <div class="quarter q6"><div class="q-title">2028</div><ul><li>Cultivar-Marketplace</li><li>AI als API</li><li>5.000 Units</li><li>&euro; 14,85 M Umsatz</li></ul></div>
+    </div>
+
+    <h3>Rechtlicher Moat</h3>
+    <table>
+      <thead><tr><th style="width:18%">Markt</th><th>Rechtslage (Eigenanbau)</th><th>Vponic-Strategie</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Deutschland</strong></td>
+          <td>KCanG seit 01.04.2024 - 3 Pflanzen/Person - 50 g zuhause - <strong>Kindersicherung gesetzliche Pflicht &sect; 9</strong> - CSCs seit 01.07.2024 (max. 500 Mitglieder, Abgabe 25 g/Tag &amp; 50 g/Monat)<sup>[3]</sup></td>
+          <td>Primaermarkt. Vponic ist <strong>einziger Anbieter</strong> der Kindersicherung out-of-the-box liefert - HW wird aktiv als "KCanG-konform" vermarktet.</td>
+        </tr>
+        <tr>
+          <td><strong>Oesterreich</strong></td>
+          <td>Anbau mit THC &gt; 0,3 % illegal (SMG). Zier- &amp; Nutzpflanzen legal.</td>
+          <td>Sekundaermarkt. Positionierung als "Premium Zier-/Nutzpflanzen-System" (Tomate, Chili, THC-arme Cultivars).</td>
+        </tr>
+        <tr>
+          <td><strong>Schweiz</strong></td>
+          <td>THC-arm (&lt; 1 %) legal. Pilotprojekte "Weed Care" in Basel, Zuerich, Genf.</td>
+          <td>Sekundaermarkt. Direktvertrieb via lokalen Distributor. Framing "Fuer Pilotprojekt-Teilnehmer &amp; Zierpflanzen".</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="legal-moat">
+      <strong>Haftung &amp; Moat:</strong> Vponic vertreibt ausschliesslich Hardware + plattformagnostische App. Naehrstoff-Subscription ist cannabis-neutral (universelle High-PPM-Formulierung fuer Tomate, Paprika, Chili, etc.). Verantwortung fuer Anbauinhalt liegt beim Endkunden - analog Samsung Smart Fridge, Dyson, Thermomix. <strong>Echter Moat = 3-Element-Kombination:</strong> (1) Beton-Glas-Architectural-Material (Konkurrenz: alle Holz - Switching-Cost 12+ Mo), (2) Gemini-AI-Vision-Diagnose-Stack (Konkurrenz: keine - Switching-Cost 18+ Mo inkl. Datasets), (3) Duolingo-Learning-Experience mit proprietaeren Charakteren (Konkurrenz: keine - Switching-Cost 6+ Mo Content-Produktion). Kumulativ: <strong>18+ Monate realistische Aufholzeit</strong> fuer Sunday/Armoire/SuperCloset - waehrend Vponic's DACH-Market-Share ueber die ersten 2 Jahre kumuliert.
+    </div>
+
+    <p style="margin-top:18px;font-family:Georgia,serif;font-style:italic;font-size:18px;color:var(--ink);text-align:center">
+      Funding-Bedarf Seed-Runde Q3 2026: <strong>&euro; 1,5 M</strong> bei Pre-Money &euro; 6 M<br>
+      <span style="font-size:13px;color:var(--concrete);font-style:normal;letter-spacing:0.05em">Use of Funds: 50 % Serienproduktion - 25 % DACH-Marketing - 15 % App-Entwicklung - 10 % Working Capital</span>
+    </p>
+  </section>
+
+  <div class="sources">
+    <h3>Quellen &amp; Verifikation</h3>
+    <ol>
+      <li><strong>Schwarzmarkt-Preis DE ~ &euro; 10/g:</strong> Bloomwell Group Estimate 2025, zit. in <a href="https://internationalcbc.com/how-much-does-legal-medical-cannabis-cost-in-germany/">International CBC</a> sowie <a href="https://herb.co/city-guides/buy-weed-germany">Herb - How to Buy Weed in Germany 2026</a>. Hinweis: illegaler Markt-Preis tendenziell sinkend durch legale Alternativen.</li>
+      <li><strong>Apotheke Medical DE:</strong> &Oslash; &euro; 4,52/g (03/2026), down von &euro; 5,23/g (12/2025). Survey-Median &euro; 7,49/g. Self-pay Patient &euro; 6,50-12,50/g, deutsch-gezuechtet &euro; 8,50-10,50/g. Quellen: <a href="https://businessofcannabis.com/cannabis-costs-in-germany-breaking-down-the-numbers-for-patients-and-practitioners/">Business of Cannabis 2026</a>, <a href="https://www.cannabisindustrydata.com/survey-average-price-for-legal-german-medical-cannabis-is-e7-49/">Cannabis Industry Data Survey 2026</a>.</li>
+      <li><strong>KCanG / CanG</strong> - Konsumcannabisgesetz, BGBl. I Nr. 109 vom 27.03.2024, in Kraft 01.04.2024 (Konsum/Eigenanbau) bzw. 01.07.2024 (Anbauvereinigungen). Kernpunkte: <strong>&sect; 10 KCanG</strong> verpflichtet zur Sicherung gegen Zugriff Dritter, insb. Kinder ("sichere Unterbringung von Pflanzen, Erntegut und Lagerbehaeltnissen"); 3 Pflanzen/Person; 50 g home / 25 g unterwegs; CSCs max. 500 Mitglieder, max. 25 g/Tag &amp; 50 g/Monat Abgabe/Person (18-20 J.: 30 g/Mo bei &le; 10 % THC); 1 CSC pro 6.000 Einwohner pro Landkreis. Quellen: <a href="https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html">Gesetze im Internet - KCanG</a>, <a href="https://www.bundesgesundheitsministerium.de/en/themen/cannabis/faq-cannabis-act">BMG FAQ Cannabis Act</a>.</li>
+      <li><strong>DACH Cannabis-Konsumenten ~ 4 Mio:</strong> Schaetzung basierend auf <a href="https://en.wikipedia.org/wiki/Cannabis_in_Germany">Wikipedia - Cannabis in Germany</a> sowie BZgA-Praevalenz-Daten (~4-5 % der Erwachsenen, 93 Mio EW DACH).</li>
+      <li><strong>HeyAbby-Preise:</strong> Direktabruf <a href="https://heyabby.com/collections/store">heyabby.com/collections/store</a>, Stand 04/2026 - 420 Edition $ 499, 420 Pro $ 649, OG Pro $ 1.099 (Discount-Preise).</li>
+      <li><strong>Mary Agrotechnologies Inc (CA, OTCPK: MRRYF - CSE: MARY):</strong> Model Z Specs via <a href="https://www.mary.ag/products/model-z">mary.ag/products/model-z</a> - 135x45x33 cm, 25 kg, Wi-Fi, 12 Sensoren, Klima-AC. <strong>Operativer Status Q2 2026: dormant</strong> - Website ohne Shop-/Kauf-Funktion, mobile Apps aus Play Store &amp; Apple App Store entfernt, Social-Media-Kanaele inaktiv seit 2022, letzte Pressemeldung 2020 (<a href="https://luminaryfirms.com/interviews/mary-ag-the-automated-home-grow-box-that-takes-guesswork-out-of-growing/">Luminary Firms Interview</a>). Aktie weiterhin OTC-gelistet (<a href="https://finance.yahoo.com/quote/MRRYF/profile/">Yahoo Finance MRRYF</a>, <a href="https://www.bloomberg.com/quote/MRRYF:US">Bloomberg MRRYF:US</a>), aber kein aktives Consumer-Geschaeft erkennbar.</li>
+      <li><strong>Seedo Corp:</strong> Debt-Settlement-Filing Eroll Grow Tech Q4 2019/2020 (NIS 71,5 Mio Schulden - $ 20,6 Mio): <a href="https://www.calcalistech.com/ctech/articles/0,7340,L-3775772,00.html">Calcalist 2020</a>; Status via <a href="https://pitchbook.com/profiles/company/225988-75">PitchBook Corp Profile</a>.</li>
+      <li><strong>Google Gemini 2.5 Vision API:</strong> offizielle Google-Cloud-Vertex-AI-Dokumentation, Multi-Modal Vision-Analyse fuer Pflanzendiagnose.</li>
+      <li><strong>DE Anbauvereinigungen - 337 Clubs, ~92.000 Mitglieder (Q1 2026):</strong> Herb-Analyse &amp; Cannabis-Law-Report-Update 2026: <a href="https://herb.co/city-guides/buy-weed-germany">Herb - Buy Weed in Germany 2026</a>, <a href="https://www.cannaselection.net/en/blogs/grow-lab/cannabis-clubs-deutschland-der-grosse-uberblick-2026">CSC-Uebersicht Deutschland 2026</a>.</li>
+      <li><strong>Grobo Inc (Kanada):</strong> Grobo Solid $ 1.799 / Grobo Premium $ 1.999 - Insolvenz Januar 2022, keine aktiven Neu-Verkaeufe: <a href="https://mobilesyrup.com/2022/03/31/canadian-made-cannabis-growing-device-company-grobo-declares-bankruptcy/">MobileSyrup 2022 - Grobo Bankruptcy</a>.</li>
+      <li><strong>Agrilution - Plantcube (Miele-Tochter):</strong> Akquisition durch Miele 2019 nach Insolvenz der Agrilution GmbH. Geschaeftsbetrieb eingestellt am <strong>30.06.2023</strong> trotz Konzern-Support: <a href="https://agrilution.com/products/plantcube/buy-plantcube">agrilution.com Statement</a>, <a href="https://thespoon.tech/miele-acquires-consumer-indoor-vertical-farm-company-agrilution/">TheSpoon - Miele Acquisition</a>.</li>
+      <li><strong>The Armoire (US) - $ 1.895:</strong> Wooden stealth cabinet (Barn Board / MODERNE Black / Cherry Wood), optional childproof magnetic lock, 12-spectrum LED, Carbon-Filter, 3-5 oz Yield, optional WiFi-Cam: <a href="https://thearmoire.store/">thearmoire.store</a>.</li>
+      <li><strong>Sunday Grow Box - $ 1.800 retail / $ 999 Kickstarter-Preis:</strong> 60x60x110 cm Wood-Furniture-Gehaeuse, 100W LED, Dual Cameras, pH/EC, app-controlled Child Safety Lock, <strong>explizit Versand nach Deutschland</strong>: <a href="https://sunday.me/">sunday.me</a>, <a href="https://sunday.me/kickstarter/">Kickstarter Campaign Recap</a>.</li>
+      <li><strong>SuperCloset (US) - $ 2.199-4.504:</strong> 20+ Jahre Marktpraesenz, Hydroponic Grow Cabinets mit SuperPonics-System (16-Plant), Samsung-LEDs, App-Control, Holz-Schrank-Aesthetik: <a href="https://supercloset.com/collections/grow-box">supercloset.com/grow-box</a>.</li>
+      <li><strong>VIVOSUN VGrow - $ 599:</strong> All-in-One Smart Grow Box mit Samsung LM301H EVO LED, Magnetic Observation Window, Advanced Ventilation Control: <a href="https://vivosun.com/en-US/vivosun-smart-grow-box">vivosun.com Smart Grow Box</a>. Einstiegs- bis Mid-Segment, global ueber Amazon/Walmart/Home Depot.</li>
+    </ol>
+  </div>
+
+  <footer>
+    <div>VPONIC - One-Pager v2 - Problem - Loesung - Geschaeftsmodell</div>
+    <div>Cannabis - Hydroponics - DACH - 2026</div>
+  </footer>
+
+</div>
+</body>
+</html>
